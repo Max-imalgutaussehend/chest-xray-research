@@ -1,0 +1,17 @@
+{
+  "repo_id": "iapp/OpenThai-SystemOne-Vision",
+  "revision": "5f7fcf34e93672b609646f97dd339bcff97c7c6b",
+  "sha256": {
+    "config.json": "822b172bfc794c087704b67bcad08a6fc7adf5cc7b42f59427a9357384b1051a",
+    "configuration.py": "5d94b8b7cd05e8f83bc27da4e902eead8afc9a9608a4565f03f44325ab8f3925",
+    "formatting.py": "80293053b0216849011a928e5c1bfe95451e1702a66147d153c756ec3ef5b7bc",
+    "images.py": "3545b03931d6ccbdc9d442be140614ad0c407dff156ec3d52309b4972b51f16a",
+    "modeling.py": "660427cb21aa775b24de103510fcfd1d66cc5318acfd70df1f58f6dae5b56b51",
+    "types.py": "5cea2b77a70b2a96399f4bee597a3f0d941f90102751bc3c439b271647322ca2",
+    "preprocessor_config.json": "3a159dfec9978a186a72ba085e0ad6a050f3968d8b364218d7bd13f5c89381f2",
+    "tokenizer.json": "348e2df3e5578d617b0556a58289dfa78d0f3c50b604f1a0f6c0b0f2d670671a",
+    "tokenizer_config.json": "171ecbe7ddae98d11840698f7df2b8d5b4722139db0f0620d3bbf429bd656250",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "model.safetensors": "2756b5663e4eb5d2d07636766b7bc4c4a9e032133cf0d110111be8763d4350dd"
+  }
+}

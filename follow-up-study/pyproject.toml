@@ -1,0 +1,43 @@
+[project]
+name = "follow-up-study"
+version = "0.1.0"
+description = "LoRA on an image decision model for the findings of ChestX-ray14"
+authors = [
+    { name = "Max-imalgutaussehend", email = "illuminati_max@web.de" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "chexnet-reproduction",
+    "huggingface-hub>=2.6.0",
+    "pandas>=3.1.2",
+    "peft>=0.22.0",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "safetensors>=0.8.0",
+    "scikit-learn>=1.9.1",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "transformers>=5.17",
+]
+
+[project.scripts]
+follow-up-study = "follow_up_study.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+chexnet-reproduction = { path = "../chexnet-reproduction", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
