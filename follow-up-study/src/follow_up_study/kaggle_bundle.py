@@ -41,6 +41,11 @@ JOBS: dict[str, list[list[list[str]]]] = {
          "--max-hours", "10.5", "--resume"],
     ]],
     "full-eval": [[["evaluate", "full", *BATCHED]]],
+    "finish": [[
+        ["train", "full", *BATCHED, "--epochs", "2", "--val-limit", "3000",
+         "--resume"],
+        ["evaluate", "full", *BATCHED],
+    ]],
 }  # fmt: skip
 
 

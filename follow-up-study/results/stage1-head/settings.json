@@ -1,0 +1,24 @@
+{
+  "data_dir": "/tmp/xray/data",
+  "model_dir": "/tmp/xray/model",
+  "output_dir": "/kaggle/working/outputs",
+  "image_size": 320,
+  "dtype": "float32",
+  "strategy": "head",
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_learning_rate": 0.0002,
+  "head_learning_rate": 0.0005,
+  "weight_decay": 0.01,
+  "epochs": 3,
+  "accumulation": 8,
+  "batch_size": 4,
+  "max_hours": 0.0,
+  "val_fraction": 0.125,
+  "seed": 42,
+  "limits": {
+    "train": 4000,
+    "val": 500,
+    "test": null
+  }
+}

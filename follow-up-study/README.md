@@ -4,6 +4,10 @@
 fully fine-tuned DenseNet-121 on the 14 findings of ChestX-ray14, and how well
 calibrated are its probabilities?
 
+**Result:** negative. Mean AUROC 0.770 on the official test split after two epochs
+on all training images, below DenseNet-121 (about 0.83). Details in
+[results.md](results.md). The project is finished.
+
 ## Model
 
 [iapp/OpenThai-SystemOne-Vision](https://huggingface.co/iapp/OpenThai-SystemOne-Vision)
@@ -79,13 +83,26 @@ One-time: create a Kaggle account, verify it for GPU and internet access, and lo
 with `kaggle auth login` (CLI: `uv tool install kaggle`).
 
 ```bash
-uv run follow-up-study kaggle-bundle <kaggle-username> --job check
-kaggle kernels push -p outputs/kaggle/check
-kaggle kernels status <kaggle-username>/xray-lora-check
-kaggle kernels output <kaggle-username>/xray-lora-check -p outputs/kaggle/check-result
+uv run follow-up-study kaggle-bundle <kaggle-username> --job smoke --images-per-batch 4
+kaggle kernels push -p outputs/kaggle/xray-lora-smoke --accelerator NvidiaTeslaT4 --timeout 3600
+kaggle kernels status <kaggle-username>/xray-lora-smoke
+kaggle kernels output <kaggle-username>/xray-lora-smoke -p outputs/kaggle/smoke-result
 ```
 
-Jobs: `check` (does it run, seconds per image), `smoke` (small real run), `stage1`
-(4,000 images, `vision` against `head`). The kernel is private, contains the code of
+| Job | Content |
+|---|---|
+| `check` | does it run, seconds per image |
+| `bench` | seconds per image for several batch sizes (8 does not fit on a T4 at 320 px) |
+| `smoke` | small real run |
+| `stage1` | 4,000 images, `vision` against `head`, one GPU each |
+| `full` | all training images, 2 epochs, stops after 10.5 h and saves its state |
+| `finish` | continues `full` and then evaluates on the official test split |
+| `full-eval` | only the test evaluation |
+
+A session is limited in time. Continue a stopped run with
+`--name 2 --previous <kaggle-username>/xray-lora-full`; the saved state of the
+earlier kernel is restored automatically. The kernel is private, contains the code of
 this project, uses the dataset `nih-chest-xrays/data` and downloads the pinned model.
-Run `check` first: the session time limit has to be compared with the measured speed.
+Measured on a T4: about 0.45 s per training image, 21 GPU hours for two epochs.
+A queued kernel that does not start for over an hour can be stopped under
+"View Active Events" and pushed again.
